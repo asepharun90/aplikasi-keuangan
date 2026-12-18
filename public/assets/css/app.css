@@ -1,0 +1,700 @@
+/* =====================================================
+   APLIKASI PENCATATAN KEUANGAN
+   MAIN STYLESHEET
+===================================================== */
+
+
+/* =====================================================
+   1. GLOBAL
+===================================================== */
+
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1e40af;
+
+    --sidebar-bg: #172554;
+    --sidebar-hover: #1e3a8a;
+
+    --body-bg: #f4f6fb;
+    --card-bg: #ffffff;
+
+    --text-color: #334155;
+    --muted-color: #94a3b8;
+
+    --sidebar-width: 260px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: var(--body-bg);
+
+    color: var(--text-color);
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   2. NAVBAR
+===================================================== */
+
+.app-navbar {
+    background-color: var(--sidebar-bg);
+
+    min-height: 64px;
+
+    padding: 10px 20px;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 1050;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+}
+
+.app-navbar .navbar-brand {
+    font-size: 18px;
+
+    letter-spacing: 0.5px;
+}
+
+.app-navbar .btn {
+    border-radius: 8px;
+}
+
+
+/* =====================================================
+   3. APP WRAPPER
+===================================================== */
+
+.app-wrapper {
+    display: flex;
+
+    min-height: 100vh;
+
+    padding-top: 64px;
+}
+
+
+/* =====================================================
+   4. SIDEBAR
+===================================================== */
+
+.app-sidebar {
+    width: var(--sidebar-width);
+
+    min-width: var(--sidebar-width);
+
+    background-color: var(--sidebar-bg);
+
+    color: #ffffff;
+
+    position: fixed;
+
+    top: 64px;
+    bottom: 0;
+    left: 0;
+
+    z-index: 1040;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow-y: auto;
+
+    transition: all 0.3s ease;
+}
+
+
+/* Sidebar Brand */
+
+.sidebar-brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 24px 20px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-brand-icon {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+
+    background-color: var(--primary-color);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+.sidebar-brand-text {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.sidebar-brand-text span {
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.sidebar-brand-text small {
+    color: #cbd5e1;
+
+    font-size: 10px;
+}
+
+
+/* Sidebar Menu */
+
+.sidebar-menu {
+    padding: 20px 12px;
+
+    flex: 1;
+}
+
+.sidebar-heading {
+    color: #94a3b8;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    padding: 0 12px 10px;
+}
+
+.sidebar-link {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 12px 14px;
+
+    margin-bottom: 5px;
+
+    color: #cbd5e1;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    transition: all 0.2s ease;
+}
+
+.sidebar-link i {
+    width: 20px;
+
+    text-align: center;
+
+    font-size: 15px;
+}
+
+.sidebar-link:hover {
+    color: #ffffff;
+
+    background-color: var(--sidebar-hover);
+}
+
+.sidebar-link.active {
+    background-color: var(--primary-color);
+
+    color: #ffffff;
+
+    font-weight: bold;
+
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+
+/* Sidebar Bottom */
+
+.sidebar-bottom {
+    padding: 15px;
+}
+
+.sidebar-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background-color: rgba(255,255,255,0.08);
+
+    padding: 13px;
+
+    border-radius: 10px;
+}
+
+.sidebar-info i {
+    font-size: 20px;
+
+    color: #93c5fd;
+}
+
+.sidebar-info div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.sidebar-info strong {
+    font-size: 12px;
+}
+
+.sidebar-info small {
+    font-size: 10px;
+
+    color: #cbd5e1;
+}
+
+
+/* =====================================================
+   5. MAIN CONTENT
+===================================================== */
+
+.main-content {
+    flex: 1;
+
+    min-width: 0;
+
+    margin-left: var(--sidebar-width);
+
+    transition: margin-left 0.3s ease;
+}
+
+.content-wrapper {
+    padding: 28px;
+
+    min-height: calc(100vh - 125px);
+}
+
+
+/* Page Header */
+
+.page-header {
+    margin-bottom: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.page-title {
+    margin: 0;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    color: #1e293b;
+}
+
+.page-subtitle {
+    margin: 7px 0 0;
+
+    font-size: 13px;
+
+    color: var(--muted-color);
+}
+
+
+/* =====================================================
+   6. CARD
+===================================================== */
+
+.card {
+    border: none;
+
+    border-radius: 12px;
+
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: #ffffff;
+
+    border-bottom: 1px solid #edf0f5;
+
+    padding: 16px 20px;
+
+    font-weight: bold;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+
+/* =====================================================
+   7. BUTTON
+===================================================== */
+
+.btn {
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    padding: 8px 15px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+
+    border-color: var(--primary-dark);
+}
+
+
+/* =====================================================
+   8. FORM
+===================================================== */
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+
+    box-shadow: 0 0 0 0.2rem rgba(37,99,235,0.1);
+}
+
+.form-label {
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   9. TABLE
+===================================================== */
+
+.table {
+    font-size: 13px;
+
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: #f8fafc;
+
+    color: #475569;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    padding: 13px;
+}
+
+.table tbody td {
+    padding: 12px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+
+/* =====================================================
+   10. FOOTER
+===================================================== */
+
+.app-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 18px 28px;
+
+    background-color: #ffffff;
+
+    border-top: 1px solid #e5e7eb;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+.footer-left {
+    display: flex;
+
+    gap: 5px;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+
+/* =====================================================
+   11. SIDEBAR COLLAPSE DESKTOP
+===================================================== */
+
+body.sidebar-collapsed .app-sidebar {
+    width: 76px;
+
+    min-width: 76px;
+}
+
+body.sidebar-collapsed .main-content {
+    margin-left: 76px;
+}
+
+body.sidebar-collapsed .sidebar-brand-text,
+body.sidebar-collapsed .sidebar-link span,
+body.sidebar-collapsed .sidebar-heading,
+body.sidebar-collapsed .sidebar-info div {
+    display: none;
+}
+
+body.sidebar-collapsed .sidebar-brand {
+    justify-content: center;
+
+    padding: 20px 5px;
+}
+
+body.sidebar-collapsed .sidebar-link {
+    justify-content: center;
+
+    padding: 14px 5px;
+}
+
+body.sidebar-collapsed .sidebar-link i {
+    font-size: 18px;
+}
+
+body.sidebar-collapsed .sidebar-info {
+    justify-content: center;
+
+    padding: 12px 5px;
+}
+
+
+/* =====================================================
+   12. MOBILE BACKDROP
+===================================================== */
+
+.sidebar-backdrop {
+    display: none;
+}
+
+
+/* =====================================================
+   13. RESPONSIVE
+===================================================== */
+
+@media (max-width: 991.98px) {
+
+    .app-sidebar {
+        transform: translateX(-100%);
+
+        width: var(--sidebar-width);
+
+        min-width: var(--sidebar-width);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    body.sidebar-open .app-sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-backdrop {
+        position: fixed;
+
+        inset: 64px 0 0;
+
+        background-color: rgba(0,0,0,0.45);
+
+        z-index: 1030;
+    }
+
+    body.sidebar-open .sidebar-backdrop {
+        display: block;
+    }
+
+    body.sidebar-collapsed .app-sidebar {
+        width: var(--sidebar-width);
+
+        min-width: var(--sidebar-width);
+    }
+
+    body.sidebar-collapsed .sidebar-brand-text,
+    body.sidebar-collapsed .sidebar-link span,
+    body.sidebar-collapsed .sidebar-heading,
+    body.sidebar-collapsed .sidebar-info div {
+        display: initial;
+    }
+
+    body.sidebar-collapsed .sidebar-brand {
+        justify-content: flex-start;
+
+        padding: 24px 20px;
+    }
+
+    body.sidebar-collapsed .sidebar-link {
+        justify-content: flex-start;
+
+        padding: 12px 14px;
+    }
+
+    .content-wrapper {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 575.98px) {
+
+    .app-navbar {
+        padding: 10px 12px;
+    }
+
+    .app-navbar .navbar-brand {
+        font-size: 15px;
+    }
+
+    .app-navbar .navbar-text {
+        font-size: 11px;
+    }
+
+    .content-wrapper {
+        padding: 15px;
+    }
+
+    .page-title {
+        font-size: 19px;
+    }
+
+    .app-footer {
+        flex-direction: column;
+
+        gap: 8px;
+
+        text-align: center;
+    }
+
+    .footer-left {
+        justify-content: center;
+    }
+
+    .footer-right {
+        text-align: center;
+    }
+
+}
+
+
+/* =====================================================
+   14. PRINT
+===================================================== */
+
+@media print {
+
+    .app-navbar,
+    .app-sidebar,
+    .app-footer,
+    .sidebar-backdrop {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    .content-wrapper {
+        padding: 0 !important;
+    }
+
+    body {
+        background-color: #ffffff !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+    }
+
+
+/* Dashboard */
+.dashboard-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.dashboard-icon i {
+    line-height: 1;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+
+}
